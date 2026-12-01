@@ -1,0 +1,96 @@
+name: Feature request
+description: New behaviour or an improvement, planned well enough to build and test.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write it so someone who wasn't in the conversation could build it, and a reviewer could check it against the acceptance criteria alone.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What and why, in a sentence or two. Link the roadmap section, decision record or parent issue.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What this change does, concretely.
+      placeholder: |
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: What it deliberately doesn't do, and where that lives instead.
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: Gherkin scenarios that can become real tests. Include edge cases, permission denied and other users' data.
+      render: gherkin
+      placeholder: |
+        Feature: ...
+
+          Scenario: ...
+            Given ...
+            When ...
+            Then ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: testing-steps
+    attributes:
+      label: Testing steps
+      description: How to check it by hand, and which automated suites must pass.
+    validations:
+      required: true
+
+  - type: textarea
+    id: technical-notes
+    attributes:
+      label: Technical notes
+      description: Design, data model, APIs, migrations, decision records, risks, and anything the builder should know.
+    validations:
+      required: false
+
+  - type: textarea
+    id: security-privacy
+    attributes:
+      label: Security and privacy
+      description: New entry points, access rules or personal data, and the controls they need. Write "None" if it touches none of these.
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Issues or decisions this needs first, what it blocks, and its parent issue.
+      placeholder: |
+        - Depends on: #
+        - Blocks: #
+        - Parent: #
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I've searched the existing issues for this.
+          required: true
+        - label: The open decisions are settled, or listed under Technical notes.
+          required: false
